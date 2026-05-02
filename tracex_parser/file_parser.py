@@ -190,9 +190,10 @@ def parse_tracex_buffer(filepath: str, custom_events_map: Optional[Dict[int, Tra
 def main():
     args = parser.parse_args()
 
-    from signal import signal, SIGPIPE, SIG_DFL
-    # Don't break when piping output
-    signal(SIGPIPE, SIG_DFL)
+    import signal
+    if hasattr(signal, 'SIGPIPE'):
+        # Don't break when piping output
+        signal(SIGPIPE, SIG_DFL)
 
     # set up colours
     # Truth table for what we want.
